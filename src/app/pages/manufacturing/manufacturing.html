@@ -1,0 +1,120 @@
+@let ts = t().sub;
+<app-page-hero
+  [eyebrow]="ts.eyebrow"
+  [title]="ts.title"
+  [text]="ts.text"
+  [image]="m.heroImage"
+  [imageAlt]="t().alt.productionHall"
+  [crumb]="ts.crumb"
+  [index]="ts.index"
+  [tall]="true"
+>
+  <app-wa-button [label]="ts.discuss" [message]="waMessage()" />
+  <a class="btn btn--ghost-light" [routerLink]="i18n.link('/contact')" [queryParams]="{ service: 'sub' }">
+    {{ t().common.requestQuote }} <app-icon name="arrow-right" [size]="18" />
+  </a>
+</app-page-hero>
+
+<!-- ============ PARTNERSHIP ============ -->
+<section class="section">
+  <div class="container">
+    <div class="partner">
+      <div class="partner__copy" appReveal>
+        <span class="eyebrow">{{ ts.partnerEyebrow }}</span>
+        <h2 class="h2">{{ ts.partnerTitle }}</h2>
+        <p class="text">{{ ts.intro }}</p>
+        <p class="text">{{ ts.intro2 }}</p>
+      </div>
+      <div class="partner__cols" appReveal [revealDelay]="120">
+        @for (col of ts.partnership; track col.who; let i = $index) {
+          <div class="partner__col" [class.partner__col--dark]="i === 1">
+            <span class="mono partner__who">{{ col.who }}</span>
+            <ul class="check-list">
+              @for (item of col.items; track item) {
+                <li><app-icon name="check" [size]="18" /> {{ item }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+
+    <ol class="journey" appReveal>
+      @for (j of ts.journey; track j.label; let i = $index) {
+        <li class="journey__step">
+          <span class="journey__dot">{{ i + 1 }}</span>
+          <strong>{{ j.label }}</strong>
+          <span>{{ j.text }}</span>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PHOTO BAND ============ -->
+<section class="band" [attr.aria-label]="ts.bandLabel">
+  <div class="media band__a"><app-photo src="productionLine" [alt]="t().alt.productionLine" [width]="1000" sizes="50vw" /></div>
+  <div class="media band__b"><app-photo src="threadSpools" [alt]="t().alt.threadSpools" [width]="700" sizes="25vw" /></div>
+  <div class="media band__c"><app-photo src="cuttingTable" [alt]="t().alt.cuttingTable" [width]="700" sizes="25vw" /></div>
+</section>
+
+<!-- ============ HIGHLIGHTS ============ -->
+<section class="section section--grey">
+  <div class="container">
+    <div class="section-head section-head--split" appReveal>
+      <div>
+        <span class="eyebrow">{{ ts.hlEyebrow }}</span>
+        <h2 class="h2" style="margin-top: 20px">{{ ts.hlTitle }}</h2>
+      </div>
+      <p class="lead">{{ ts.hlLead }}</p>
+    </div>
+    <div class="hl">
+      @for (h of highlights(); track h.term; let i = $index) {
+        <a class="hl__card" [routerLink]="i18n.link(h.link.path)" [fragment]="h.link.fragment" appReveal [revealDelay]="(i % 4) * 70">
+          <span class="hl__top">
+            <span class="hl__icon"><app-icon [name]="h.icon" [size]="24" /></span>
+            <span class="mono hl__n">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          </span>
+          <h3 class="hl__fr">{{ h.term }}</h3>
+          <p class="mono hl__en">{{ h.label }}</p>
+          <p class="hl__text">{{ h.text }}</p>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCOPE ============ -->
+<section class="section">
+  <div class="container scope">
+    <div class="media scope__img" appReveal>
+      <app-photo src="operatorSewing" [alt]="t().alt.operatorSewing" [ratio]="1.1" [width]="900"
+        sizes="(min-width: 960px) 45vw, 100vw" />
+    </div>
+    <div class="scope__copy" appReveal [revealDelay]="120">
+      <span class="eyebrow">{{ ts.scopeEyebrow }}</span>
+      <h2 class="h2">{{ ts.scopeTitle }}</h2>
+      @if (m.scope.length) {
+        <dl class="scope__list">
+          @for (s of m.scope; track s.label) {
+            <div><dt class="mono">{{ s.label }}</dt><dd>{{ s.value }}</dd></div>
+          }
+        </dl>
+      } @else {
+        <p class="text">{{ ts.scopeText }}</p>
+      }
+      <p class="text">{{ ts.prepare }}</p>
+      <ul class="check-list">
+        @for (item of ts.checklist; track item) {
+          <li><app-icon name="check" [size]="18" /> {{ item }}</li>
+        }
+      </ul>
+      <div class="btn-row">
+        <app-wa-button [label]="t().common.discussWhatsapp" [message]="waMessage()" />
+        <a class="btn btn--ghost" [routerLink]="i18n.link('/process')">{{ ts.ourProcess }} <app-icon name="arrow-right" [size]="18" /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-cta-band [eyebrow]="ts.ctaEyebrow" [title]="ts.ctaTitle" [text]="ts.ctaText" [message]="waMessage()" image="machinesRow" />

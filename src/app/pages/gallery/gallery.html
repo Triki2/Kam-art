@@ -1,0 +1,75 @@
+@let tg = t().gallery;
+<app-page-hero
+  [eyebrow]="tg.eyebrow"
+  [title]="tg.title"
+  [text]="tg.text"
+  image="fabricRolls"
+  [imageAlt]="t().alt.fabricRolls"
+  [crumb]="tg.crumb"
+  [index]="tg.index"
+/>
+
+<section class="section gal">
+  <div class="container">
+    <div class="filters" role="group" [attr.aria-label]="tg.filter">
+      <button type="button" class="chip" [class.is-active]="active() === 'all'" [attr.aria-pressed]="active() === 'all'"
+        (click)="setCategory('all')">
+        {{ tg.all }} <span class="chip__n">{{ total }}</span>
+      </button>
+      @for (c of categories; track c) {
+        <button type="button" class="chip" [class.is-active]="active() === c" [attr.aria-pressed]="active() === c"
+          (click)="setCategory(c)">
+          {{ tg.categories[c] }} <span class="chip__n">{{ countOf(c) }}</span>
+        </button>
+      }
+    </div>
+
+    <p class="visually-hidden" aria-live="polite">{{ i18n.format(tg.shown, { n: items().length }) }}</p>
+
+    <ul class="grid">
+      @for (g of items(); track g.image; let i = $index) {
+        <li class="grid__item" [class.grid__item--tall]="g.span === 'tall'" [class.grid__item--wide]="g.span === 'wide'"
+          [style.animation-delay.ms]="(i % 8) * 50">
+          <button type="button" class="tile" (click)="open(i)" [attr.aria-label]="tg.enlarge + t().alt[g.image]">
+            <span class="media tile__media">
+              <app-photo [src]="g.image" [alt]="t().alt[g.image]" [width]="900" sizes="(min-width: 1080px) 25vw, (min-width: 640px) 33vw, 50vw" />
+            </span>
+            <span class="tile__cap">
+              <span class="mono">{{ tg.categories[g.category] }}</span>
+              <app-icon name="expand" [size]="18" />
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
+
+    <p class="note">
+      <app-icon name="image" [size]="18" />
+      <span>{{ tg.note }} <a [routerLink]="i18n.link('/contact')">{{ tg.noteLink }}</a>.</span>
+    </p>
+  </div>
+</section>
+
+<dialog #lightbox class="lb" [attr.aria-label]="tg.viewer" (close)="onClosed()" (keydown)="onKey($event)"
+  (click)="onDialogClick($event)">
+  @if (currentItem(); as item) {
+    <figure class="lb__fig">
+      <img [src]="fullUrl(item.image)" [alt]="t().alt[item.image]" />
+      <figcaption>
+        <span class="mono">{{ tg.categories[item.category] }} · {{ current() + 1 }} / {{ items().length }}</span>
+        {{ t().alt[item.image] }}
+      </figcaption>
+    </figure>
+    <button type="button" class="lb__btn lb__close" (click)="close()" [attr.aria-label]="tg.close">
+      <app-icon name="close" [size]="26" />
+    </button>
+    <button type="button" class="lb__btn lb__prev" (click)="step(-1)" [attr.aria-label]="tg.prev">
+      <app-icon name="arrow-left" [size]="24" />
+    </button>
+    <button type="button" class="lb__btn lb__next" (click)="step(1)" [attr.aria-label]="tg.next">
+      <app-icon name="arrow-right" [size]="24" />
+    </button>
+  }
+</dialog>
+
+<app-cta-band image="productionLine" />

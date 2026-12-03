@@ -1,0 +1,71 @@
+@let tp = t().process;
+<app-page-hero
+  [eyebrow]="tp.eyebrow"
+  [title]="tp.title"
+  [text]="tp.text"
+  image="planningMeeting"
+  [imageAlt]="t().alt.planningMeeting"
+  [crumb]="tp.crumb"
+  [index]="tp.index"
+>
+  <app-wa-button [label]="tp.start" />
+</app-page-hero>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split" appReveal>
+      <div>
+        <span class="eyebrow">{{ tp.eyebrow2 }}</span>
+        <h2 class="h2" style="margin-top: 20px">{{ tp.title2 }}</h2>
+      </div>
+      <p class="lead">{{ tp.lead }}</p>
+    </div>
+
+    <ol class="tl">
+      @for (s of tp.steps; track $index; let i = $index; let odd = $odd) {
+        <li class="tl__item" [class.tl__item--alt]="odd">
+          <div class="tl__marker" aria-hidden="true">
+            <span>{{ (i + 1).toString().padStart(2, '0') }}</span>
+          </div>
+          <div class="tl__card" appReveal>
+            <div class="tl__head">
+              <span class="tl__icon"><app-icon [name]="stepIcons[i] ?? 'check'" [size]="24" /></span>
+              <span class="mono tl__n">{{ tp.stage }} {{ (i + 1).toString().padStart(2, '0') }}</span>
+            </div>
+            <h3 class="h3">{{ s.title }}</h3>
+            <p class="text">{{ s.text }}</p>
+          </div>
+          <div class="media tl__img" appReveal [revealDelay]="100">
+            <app-photo [src]="stepImages[i] ?? 'machinesRow'" [alt]="s.title" [ratio]="0.7" [width]="800"
+              sizes="(min-width: 960px) 40vw, 100vw" />
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container prep">
+    <div class="prep__head" appReveal>
+      <span class="eyebrow">{{ tp.prepEyebrow }}</span>
+      <h2 class="h2">{{ tp.prepTitle }}</h2>
+      <p class="lead">{{ tp.prepLead }}</p>
+      <div class="btn-row">
+        <app-wa-button [label]="tp.prepSend" />
+        <a class="btn btn--ghost-light" [routerLink]="i18n.link('/contact')">{{ tp.prepForm }} <app-icon name="arrow-right" [size]="18" /></a>
+      </div>
+    </div>
+    <div class="prep__grid">
+      @for (p of tp.prepare; track p.title; let i = $index) {
+        <div class="prep__item" appReveal [revealDelay]="i * 80">
+          <app-icon [name]="p.icon" [size]="26" />
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<app-cta-band image="rackShirts" />

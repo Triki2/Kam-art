@@ -1,0 +1,94 @@
+@let te = t().expertise;
+<app-page-hero
+  [eyebrow]="te.eyebrow"
+  [title]="te.title"
+  [text]="te.text"
+  image="patternCutting"
+  [imageAlt]="t().alt.patternCutting"
+  [crumb]="te.crumb"
+  [index]="te.index"
+>
+  <app-wa-button [label]="t().common.discussProject" />
+</app-page-hero>
+
+<!-- Index of services -->
+<nav class="idx" [attr.aria-label]="te.idxLabel">
+  <div class="container idx__inner">
+    @for (s of services; track s.id; let i = $index) {
+      <a [routerLink]="i18n.link('/expertise')" [fragment]="s.id" class="idx__link">
+        <span class="mono">0{{ i + 1 }}</span>{{ s.term }}
+      </a>
+    }
+  </div>
+</nav>
+
+<div class="list">
+  @for (s of services; track s.id; let i = $index; let odd = $odd) {
+    @let item = te.items[s.id];
+    <section class="svc" [class.svc--alt]="odd" [id]="s.id" [attr.aria-labelledby]="s.id + '-title'">
+      <div class="container svc__grid">
+        <div class="svc__media" appReveal>
+          <div class="media media--zoom svc__img">
+            <app-photo [src]="s.image" [alt]="t().alt[s.image]" [ratio]="1.1" [width]="1000"
+              sizes="(min-width: 960px) 45vw, 100vw" />
+          </div>
+          <span class="svc__bignum" aria-hidden="true">0{{ i + 1 }}</span>
+        </div>
+
+        <div class="svc__copy" appReveal [revealDelay]="100">
+          <div class="svc__head">
+            <span class="svc__icon"><app-icon [name]="s.icon" [size]="26" /></span>
+            <span class="mono svc__en">0{{ i + 1 }} — {{ item.label }}</span>
+          </div>
+          <h2 class="h2" [id]="s.id + '-title'">{{ s.term }}</h2>
+          <p class="svc__summary">{{ item.summary }}</p>
+          <p class="text">{{ item.description }}</p>
+
+          <div class="svc__value">
+            <h3 class="mono">{{ te.value }}</h3>
+            <ul class="check-list">
+              @for (v of item.value; track v) {
+                <li><app-icon name="check" [size]="18" /> {{ v }}</li>
+              }
+            </ul>
+          </div>
+
+          <div class="btn-row">
+            <app-wa-button [label]="te.discuss" [message]="message(s.term, item.label)" [small]="true" />
+            <a class="btn btn--ghost btn--sm" [routerLink]="i18n.link('/contact')" [queryParams]="{ service: s.formService }">
+              {{ t().common.requestQuote }} <app-icon name="arrow-right" [size]="16" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  }
+</div>
+
+<!-- Related core services -->
+<section class="section section--grey">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">{{ te.alsoEyebrow }}</span>
+      <h2 class="h2">{{ te.alsoTitle }}</h2>
+    </div>
+    <div class="core">
+      <a class="core__card" [routerLink]="i18n.link('/subcontracting')" appReveal>
+        <div class="media"><app-photo src="productionHall" [alt]="t().alt.productionHall" [ratio]="0.6" [width]="900" sizes="(min-width: 860px) 50vw, 100vw" /></div>
+        <div class="core__body">
+          <h3 class="h3">{{ t().home.cardSubTitle }}</h3>
+          <app-icon name="arrow-up-right" [size]="22" />
+        </div>
+      </a>
+      <a class="core__card" [routerLink]="i18n.link('/process')" appReveal [revealDelay]="100">
+        <div class="media"><app-photo src="planningMeeting" [alt]="t().alt.planningMeeting" [ratio]="0.6" [width]="900" sizes="(min-width: 860px) 50vw, 100vw" /></div>
+        <div class="core__body">
+          <h3 class="h3">{{ t().process.title2 }}</h3>
+          <app-icon name="arrow-up-right" [size]="22" />
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<app-cta-band [eyebrow]="te.ctaEyebrow" [title]="te.ctaTitle" [text]="te.ctaText" image="patternPins" />

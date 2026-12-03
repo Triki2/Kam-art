@@ -1,0 +1,206 @@
+@let tc = t().contact;
+<app-page-hero
+  [eyebrow]="tc.eyebrow"
+  [title]="tc.title"
+  [text]="tc.text"
+  image="fabricSwatches"
+  [imageAlt]="t().alt.fabricSwatches"
+  [crumb]="tc.crumb"
+  [index]="tc.index"
+>
+  @if (wa.enabled) {
+    <a class="btn btn--wa" [href]="wa.link()" target="_blank" rel="noopener">
+      <app-icon name="whatsapp" /> {{ tc.chatNow }}
+    </a>
+  }
+</app-page-hero>
+
+<section class="section">
+  <div class="container layout">
+    <!-- ============ FORM ============ -->
+    <div class="quote">
+      <div class="quote__head">
+        <span class="eyebrow">{{ tc.formEyebrow }}</span>
+        <h2 class="h2">{{ tc.formTitle }}</h2>
+        <p class="text">
+          {{ tc.required }}
+          {{ hasEndpoint ? tc.direct : tc.manual }}
+        </p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <fieldset class="group">
+          <legend class="mono group__legend"><span>01</span> {{ tc.aboutYou }}</legend>
+          <div class="row">
+            <div class="field">
+              <label class="field__label" for="fullName">{{ tc.fullName }} <span class="req">*</span></label>
+              <input id="fullName" class="input" formControlName="fullName" autocomplete="name"
+                [class.is-invalid]="error('fullName')" [attr.aria-invalid]="!!error('fullName')"
+                aria-describedby="fullName-err" />
+              @if (error('fullName'); as e) { <span class="field__error" id="fullName-err">{{ e }}</span> }
+            </div>
+            <div class="field">
+              <label class="field__label" for="company">{{ tc.company }}</label>
+              <input id="company" class="input" formControlName="company" autocomplete="organization" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label class="field__label" for="email">{{ tc.email }}</label>
+              <input id="email" type="email" class="input" formControlName="email" autocomplete="email" dir="ltr"
+                [class.is-invalid]="error('email') || contactError()" [attr.aria-invalid]="!!error('email') || contactError()"
+                aria-describedby="email-err contact-err" />
+              @if (error('email'); as e) { <span class="field__error" id="email-err">{{ e }}</span> }
+            </div>
+            <div class="field">
+              <label class="field__label" for="phone">{{ tc.phone }}</label>
+              <input id="phone" type="tel" class="input" formControlName="phone" autocomplete="tel" dir="ltr"
+                placeholder="+216 …" [class.is-invalid]="error('phone') || contactError()"
+                [attr.aria-invalid]="!!error('phone') || contactError()" aria-describedby="phone-err contact-err" />
+              @if (error('phone'); as e) { <span class="field__error" id="phone-err">{{ e }}</span> }
+            </div>
+          </div>
+          @if (contactError()) {
+            <span class="field__error" id="contact-err">{{ tc.errContact }}</span>
+          }
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="mono group__legend"><span>02</span> {{ tc.yourProject }}</legend>
+
+          <div class="field">
+            <span class="field__label" id="service-label">{{ tc.service }} <span class="req">*</span></span>
+            <div class="services" role="radiogroup" aria-labelledby="service-label">
+              @for (s of services; track s) {
+                <label class="svc-opt">
+                  <input type="radio" formControlName="service" [value]="s" name="service" />
+                  <span>{{ t().services[s] }}</span>
+                </label>
+              }
+            </div>
+            @if (error('service'); as e) { <span class="field__error">{{ e }}</span> }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="quantity">{{ tc.quantity }}</label>
+            <input id="quantity" class="input" formControlName="quantity" [placeholder]="tc.quantityPh" />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="description">{{ tc.description }} <span class="req">*</span></label>
+            <textarea id="description" class="input" formControlName="description" rows="6"
+              [placeholder]="tc.descriptionPh"
+              [class.is-invalid]="error('description')" [attr.aria-invalid]="!!error('description')"
+              aria-describedby="description-err"></textarea>
+            @if (error('description'); as e) { <span class="field__error" id="description-err">{{ e }}</span> }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="requirements">{{ tc.requirements }}</label>
+            <textarea id="requirements" class="input" formControlName="requirements" rows="3"
+              [placeholder]="tc.requirementsPh"></textarea>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          @if (hasEndpoint) {
+            <button type="submit" class="btn btn--accent" [disabled]="status().kind === 'sending'">
+              {{ status().kind === 'sending' ? tc.sending : tc.send }} <app-icon name="send" [size]="18" />
+            </button>
+          }
+          @if (wa.enabled) {
+            <button type="button" class="btn btn--wa" (click)="sendWhatsapp()">
+              <app-icon name="whatsapp" /> {{ tc.sendWa }}
+            </button>
+          }
+          @if (c.contact.email) {
+            <button type="button" class="btn btn--ghost" (click)="sendEmail()">
+              <app-icon name="mail" [size]="18" /> {{ tc.sendEmail }}
+            </button>
+          }
+        </div>
+
+        <div class="status" aria-live="polite">
+          @switch (status().kind) {
+            @case ('whatsapp') {
+              <p class="status__msg">
+                <app-icon name="whatsapp" [size]="18" />
+                <span>{{ tc.okWa }} <a [href]="wa.link(preview())" target="_blank" rel="noopener">{{ tc.clickHere }}</a>.</span>
+              </p>
+            }
+            @case ('email') {
+              <p class="status__msg">
+                <app-icon name="mail" [size]="18" />
+                <span>{{ tc.okEmail }} <a [href]="'mailto:' + c.contact.email">{{ c.contact.email }}</a>.</span>
+              </p>
+            }
+            @case ('sent') {
+              <p class="status__msg status__msg--ok">
+                <app-icon name="check" [size]="18" /> {{ tc.sent }}
+              </p>
+            }
+            @case ('error') {
+              <p class="status__msg status__msg--err">{{ tc.sendError }}</p>
+            }
+          }
+          @if (submitted() && form.invalid) {
+            <p class="status__msg status__msg--err">{{ tc.errForm }}</p>
+          }
+        </div>
+      </form>
+    </div>
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="side">
+      @if (wa.enabled) {
+        <div class="side__wa">
+          <app-icon name="whatsapp" [size]="34" />
+          <h2 class="h3">{{ tc.sideTitle }}</h2>
+          <p>{{ tc.sideText }}</p>
+          <a class="btn btn--wa btn--block" [href]="wa.link()" target="_blank" rel="noopener">
+            <app-icon name="whatsapp" /> {{ tc.openWa }}
+          </a>
+          <span class="mono side__num" dir="ltr">{{ c.contact.phoneDisplay }}</span>
+        </div>
+      }
+
+      <ul class="side__list">
+        @if (c.contact.phoneDisplay) {
+          <li>
+            <app-icon name="phone" />
+            <span><span class="mono">{{ tc.phoneLabel }}</span><a [href]="c.contact.phoneHref" dir="ltr">{{ c.contact.phoneDisplay }}</a></span>
+          </li>
+        }
+        @if (c.contact.email) {
+          <li>
+            <app-icon name="mail" />
+            <span><span class="mono">{{ tc.emailLabel }}</span><a [href]="'mailto:' + c.contact.email">{{ c.contact.email }}</a></span>
+          </li>
+        }
+        @if (c.contact.address) {
+          <li>
+            <app-icon name="pin" />
+            <span><span class="mono">{{ tc.addressLabel }}</span><a [href]="c.contact.mapsUrl" target="_blank" rel="noopener">{{ c.contact.address }}</a></span>
+          </li>
+        }
+        @if (c.contact.openingHours) {
+          <li>
+            <app-icon name="clock" />
+            <span><span class="mono">{{ tc.hoursLabel }}</span>{{ c.contact.openingHours }}</span>
+          </li>
+        }
+        @if (c.social.facebook) {
+          <li>
+            <app-icon name="facebook" />
+            <span><span class="mono">Facebook</span><a [href]="c.social.facebook" target="_blank" rel="noopener">{{ tc.follow }}</a></span>
+          </li>
+        }
+      </ul>
+
+      <details class="side__preview">
+        <summary class="mono">{{ tc.preview }}</summary>
+        <pre>{{ preview() }}</pre>
+      </details>
+    </aside>
+  </div>
+</section>

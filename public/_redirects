@@ -1,0 +1,8 @@
+# Home: send visitors to their language (pre-rendered pages)
+/   /ar   302   Language=ar
+/   /en   302   Language=en
+/   /it   302   Language=it
+/   /fr   302
+
+# Everything else that is not a pre-rendered file: Angular app (redirects, 404)
+/*  /index.csr.html  200

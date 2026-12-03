@@ -1,0 +1,135 @@
+<title>Carte KAM ART</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Jost:wght@300;400;500&display=swap">
+<style>
+  /* Layout: one card on a quiet studio table, guides toggle and print notes underneath. */
+  :root {
+    --bg: #ebe7e1; --surface: #f6f3ee; --fg: #1d1a1f; --muted: #6b6470; --line: #d6d0c7; --accent: #8a6d3b;
+    --display: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif; --text: 'Jost', 'Futura', 'Century Gothic', Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #1b191d; --surface: #232026; --fg: #ece6da; --muted: #a39a8e; --line: #36313a; --accent: #c6a46a; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #1b191d; --surface: #232026; --fg: #ece6da; --muted: #a39a8e; --line: #36313a; --accent: #c6a46a; color-scheme: dark }
+  body { background: var(--bg); color: var(--fg); font-family: var(--text); }
+  .wrap { max-width: 980px; margin: 0 auto; padding-block: 40px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid; gap: 28px; }
+  header { display: grid; gap: 6px; }
+  h1 { font-family: var(--display); font-weight: 500; font-size: clamp(26px, 4vw, 38px); margin: 0; letter-spacing: .01em; text-wrap: balance; }
+  .sub { color: var(--muted); margin: 0; font-size: 15px; }
+  .stage { display: grid; place-items: center; padding: clamp(16px, 5vw, 56px); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 4px; }
+  .card { width: 100%; max-width: 760px; aspect-ratio: 85 / 55; overflow: hidden; border-radius: 1.2%;
+    box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 24px 48px -18px rgba(0,0,0,.45); }
+  .card svg { display: block; width: calc(100% * 91 / 85); height: auto; margin: calc(-100% * 3 / 85) 0 0 calc(-100% * 3 / 85); }
+  .card .guides { display: none; }
+  .stage.show-guides .card { overflow: visible; border-radius: 0; box-shadow: none; outline: 1px dashed var(--line); outline-offset: 0; }
+  .stage.show-guides .guides { display: inline; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .controls label { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; }
+  button { font: 500 14px var(--text); padding: 10px 16px; border-radius: 3px; border: 1px solid var(--fg);
+    background: var(--fg); color: var(--bg); cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .status { font-size: 13px; color: var(--muted); min-height: 1.2em; }
+  .notes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .notes div { min-width: 0; border-top: 1px solid var(--line); padding-top: 12px; }
+  .notes h2 { font: 500 11px var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+  .notes p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .legend { font-size: 13px; color: var(--muted); }
+  .legend b { font-weight: 500; }
+  .sw { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
+  textarea { position: absolute; left: -9999px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>KAM ART CLOTHING — carte de visite</h1>
+    <p class="sub">Recto · 85 × 55 mm · noir mat et or champagne · QR vers kam-art-clothing.com/fr</p>
+  </header>
+
+  <div class="stage" id="stage">
+    <div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 91 61" width="91mm" height="61mm"
+  role="img" aria-labelledby="card-title" class="card-svg">
+  <title id="card-title">Carte de visite KAM ART CLOTHING</title>
+  
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="3.2" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/>
+    </filter>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.035"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- ground, running into the bleed -->
+  <rect x="-3" y="-3" width="91" height="61" fill="#131015"/>
+  <rect x="-3" y="-3" width="91" height="61" fill="url(#sheen)"/>
+  <rect x="-3" y="-3" width="91" height="61" filter="url(#grain)"/>
+  <g class="brand">
+    <text x="6" y="14.2" font-family="'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif" font-weight="500" font-size="9.4"
+      letter-spacing="0.55" fill="#ECE6DA">KAM ART</text>
+    <text x="6.25" y="19.6" font-family="'Jost', 'Futura', 'Century Gothic', Arial, sans-serif" font-weight="400" font-size="2.35"
+      letter-spacing="1.55" fill="#C6A46A">CLOTHING</text>
+    <path d="M6.25 22.4h9.5" stroke="#C6A46A" stroke-width="0.14"/>
+    <text x="6.25" y="25.6" font-family="'Jost', 'Futura', 'Century Gothic', Arial, sans-serif" font-weight="300" font-size="1.85"
+      letter-spacing="0.28" fill="#A39A8E">Bureau d’étude textile · Prêt-à-porter · Tunisie</text>
+  </g>
+  <g class="qr">
+    <rect x="59.076" y="5.000" width="20.924" height="20.924" rx="0.6" fill="#F4EFE5"/>
+    <path transform="translate(61.3379 7.2621)" fill="#131015" d="M0.0000 0.0000h3.9586v0.5655h-3.9586zM5.6552 0.0000h0.5655v0.5655h-0.5655zM6.7862 0.0000h5.0897v0.5655h-5.0897zM12.4414 0.0000h3.9586v0.5655h-3.9586zM0.0000 0.5655h0.5655v0.5655h-0.5655zM3.3931 0.5655h0.5655v0.5655h-0.5655zM4.5241 0.5655h0.5655v0.5655h-0.5655zM5.6552 0.5655h1.6966v0.5655h-1.6966zM7.9172 0.5655h1.1310v0.5655h-1.1310zM9.6138 0.5655h1.1310v0.5655h-1.1310zM12.4414 0.5655h0.5655v0.5655h-0.5655zM15.8345 0.5655h0.5655v0.5655h-0.5655zM0.0000 1.1310h0.5655v0.5655h-0.5655zM1.1310 1.1310h1.6966v0.5655h-1.6966zM3.3931 1.1310h0.5655v0.5655h-0.5655zM4.5241 1.1310h0.5655v0.5655h-0.5655zM6.7862 1.1310h0.5655v0.5655h-0.5655zM8.4828 1.1310h1.1310v0.5655h-1.1310zM10.1793 1.1310h0.5655v0.5655h-0.5655zM11.3103 1.1310h0.5655v0.5655h-0.5655zM12.4414 1.1310h0.5655v0.5655h-0.5655zM13.5724 1.1310h1.6966v0.5655h-1.6966zM15.8345 1.1310h0.5655v0.5655h-0.5655zM0.0000 1.6966h0.5655v0.5655h-0.5655zM1.1310 1.6966h1.6966v0.5655h-1.6966zM3.3931 1.6966h0.5655v0.5655h-0.5655zM5.6552 1.6966h0.5655v0.5655h-0.5655zM6.7862 1.6966h1.1310v0.5655h-1.1310zM9.6138 1.6966h1.6966v0.5655h-1.6966zM12.4414 1.6966h0.5655v0.5655h-0.5655zM13.5724 1.6966h1.6966v0.5655h-1.6966zM15.8345 1.6966h0.5655v0.5655h-0.5655zM0.0000 2.2621h0.5655v0.5655h-0.5655zM1.1310 2.2621h1.6966v0.5655h-1.6966zM3.3931 2.2621h0.5655v0.5655h-0.5655zM5.0897 2.2621h0.5655v0.5655h-0.5655zM7.3517 2.2621h1.6966v0.5655h-1.6966zM10.7448 2.2621h0.5655v0.5655h-0.5655zM12.4414 2.2621h0.5655v0.5655h-0.5655zM13.5724 2.2621h1.6966v0.5655h-1.6966zM15.8345 2.2621h0.5655v0.5655h-0.5655zM0.0000 2.8276h0.5655v0.5655h-0.5655zM3.3931 2.8276h0.5655v0.5655h-0.5655zM5.6552 2.8276h0.5655v0.5655h-0.5655zM6.7862 2.8276h0.5655v0.5655h-0.5655zM7.9172 2.8276h0.5655v0.5655h-0.5655zM10.1793 2.8276h1.6966v0.5655h-1.6966zM12.4414 2.8276h0.5655v0.5655h-0.5655zM15.8345 2.8276h0.5655v0.5655h-0.5655zM0.0000 3.3931h3.9586v0.5655h-3.9586zM4.5241 3.3931h0.5655v0.5655h-0.5655zM5.6552 3.3931h0.5655v0.5655h-0.5655zM6.7862 3.3931h0.5655v0.5655h-0.5655zM7.9172 3.3931h0.5655v0.5655h-0.5655zM9.0483 3.3931h0.5655v0.5655h-0.5655zM10.1793 3.3931h0.5655v0.5655h-0.5655zM11.3103 3.3931h0.5655v0.5655h-0.5655zM12.4414 3.3931h3.9586v0.5655h-3.9586zM5.0897 3.9586h0.5655v0.5655h-0.5655zM6.7862 3.9586h0.5655v0.5655h-0.5655zM7.9172 3.9586h1.1310v0.5655h-1.1310zM9.6138 3.9586h1.1310v0.5655h-1.1310zM11.3103 3.9586h0.5655v0.5655h-0.5655zM0.5655 4.5241h1.6966v0.5655h-1.6966zM2.8276 4.5241h1.1310v0.5655h-1.1310zM5.0897 4.5241h1.1310v0.5655h-1.1310zM6.7862 4.5241h0.5655v0.5655h-0.5655zM9.0483 4.5241h1.1310v0.5655h-1.1310zM10.7448 4.5241h0.5655v0.5655h-0.5655zM14.7034 4.5241h1.1310v0.5655h-1.1310zM0.5655 5.0897h2.8276v0.5655h-2.8276zM3.9586 5.0897h1.1310v0.5655h-1.1310zM5.6552 5.0897h0.5655v0.5655h-0.5655zM6.7862 5.0897h1.6966v0.5655h-1.6966zM9.6138 5.0897h5.6552v0.5655h-5.6552zM15.8345 5.0897h0.5655v0.5655h-0.5655zM0.0000 5.6552h0.5655v0.5655h-0.5655zM1.6966 5.6552h2.8276v0.5655h-2.8276zM5.6552 5.6552h0.5655v0.5655h-0.5655zM6.7862 5.6552h3.9586v0.5655h-3.9586zM12.4414 5.6552h0.5655v0.5655h-0.5655zM14.7034 5.6552h1.1310v0.5655h-1.1310zM0.0000 6.2207h3.3931v0.5655h-3.3931zM3.9586 6.2207h0.5655v0.5655h-0.5655zM6.2207 6.2207h0.5655v0.5655h-0.5655zM7.9172 6.2207h0.5655v0.5655h-0.5655zM9.0483 6.2207h0.5655v0.5655h-0.5655zM10.1793 6.2207h0.5655v0.5655h-0.5655zM13.5724 6.2207h0.5655v0.5655h-0.5655zM15.8345 6.2207h0.5655v0.5655h-0.5655zM1.6966 6.7862h3.3931v0.5655h-3.3931zM8.4828 6.7862h0.5655v0.5655h-0.5655zM9.6138 6.7862h0.5655v0.5655h-0.5655zM11.8759 6.7862h0.5655v0.5655h-0.5655zM13.0069 6.7862h0.5655v0.5655h-0.5655zM14.7034 6.7862h1.6966v0.5655h-1.6966zM0.0000 7.3517h1.1310v0.5655h-1.1310zM1.6966 7.3517h0.5655v0.5655h-0.5655zM5.0897 7.3517h0.5655v0.5655h-0.5655zM8.4828 7.3517h1.1310v0.5655h-1.1310zM10.7448 7.3517h0.5655v0.5655h-0.5655zM12.4414 7.3517h1.1310v0.5655h-1.1310zM14.1379 7.3517h1.1310v0.5655h-1.1310zM15.8345 7.3517h0.5655v0.5655h-0.5655zM0.5655 7.9172h1.1310v0.5655h-1.1310zM2.2621 7.9172h1.6966v0.5655h-1.6966zM4.5241 7.9172h1.1310v0.5655h-1.1310zM6.2207 7.9172h0.5655v0.5655h-0.5655zM7.3517 7.9172h1.6966v0.5655h-1.6966zM9.6138 7.9172h2.8276v0.5655h-2.8276zM13.0069 7.9172h1.6966v0.5655h-1.6966zM15.2690 7.9172h1.1310v0.5655h-1.1310zM1.1310 8.4828h0.5655v0.5655h-0.5655zM3.9586 8.4828h1.6966v0.5655h-1.6966zM8.4828 8.4828h0.5655v0.5655h-0.5655zM10.7448 8.4828h0.5655v0.5655h-0.5655zM11.8759 8.4828h1.1310v0.5655h-1.1310zM13.5724 8.4828h1.1310v0.5655h-1.1310zM15.8345 8.4828h0.5655v0.5655h-0.5655zM0.5655 9.0483h0.5655v0.5655h-0.5655zM2.2621 9.0483h1.6966v0.5655h-1.6966zM6.2207 9.0483h0.5655v0.5655h-0.5655zM8.4828 9.0483h0.5655v0.5655h-0.5655zM10.1793 9.0483h2.2621v0.5655h-2.2621zM13.0069 9.0483h1.6966v0.5655h-1.6966zM1.1310 9.6138h0.5655v0.5655h-0.5655zM2.2621 9.6138h1.1310v0.5655h-1.1310zM4.5241 9.6138h0.5655v0.5655h-0.5655zM6.2207 9.6138h0.5655v0.5655h-0.5655zM9.0483 9.6138h0.5655v0.5655h-0.5655zM11.3103 9.6138h0.5655v0.5655h-0.5655zM13.0069 9.6138h0.5655v0.5655h-0.5655zM14.7034 9.6138h0.5655v0.5655h-0.5655zM0.0000 10.1793h0.5655v0.5655h-0.5655zM1.6966 10.1793h0.5655v0.5655h-0.5655zM2.8276 10.1793h1.1310v0.5655h-1.1310zM7.3517 10.1793h1.6966v0.5655h-1.6966zM10.1793 10.1793h0.5655v0.5655h-0.5655zM12.4414 10.1793h0.5655v0.5655h-0.5655zM13.5724 10.1793h1.6966v0.5655h-1.6966zM2.8276 10.7448h0.5655v0.5655h-0.5655zM3.9586 10.7448h0.5655v0.5655h-0.5655zM5.0897 10.7448h0.5655v0.5655h-0.5655zM6.7862 10.7448h0.5655v0.5655h-0.5655zM9.6138 10.7448h1.6966v0.5655h-1.6966zM11.8759 10.7448h4.5241v0.5655h-4.5241zM0.5655 11.3103h1.1310v0.5655h-1.1310zM2.2621 11.3103h5.0897v0.5655h-5.0897zM7.9172 11.3103h0.5655v0.5655h-0.5655zM9.0483 11.3103h1.6966v0.5655h-1.6966zM11.3103 11.3103h2.8276v0.5655h-2.8276zM14.7034 11.3103h1.1310v0.5655h-1.1310zM4.5241 11.8759h0.5655v0.5655h-0.5655zM5.6552 11.8759h0.5655v0.5655h-0.5655zM7.3517 11.8759h1.1310v0.5655h-1.1310zM11.3103 11.8759h0.5655v0.5655h-0.5655zM13.5724 11.8759h1.1310v0.5655h-1.1310zM15.2690 11.8759h1.1310v0.5655h-1.1310zM0.0000 12.4414h3.9586v0.5655h-3.9586zM5.0897 12.4414h2.2621v0.5655h-2.2621zM10.1793 12.4414h1.6966v0.5655h-1.6966zM12.4414 12.4414h0.5655v0.5655h-0.5655zM13.5724 12.4414h0.5655v0.5655h-0.5655zM14.7034 12.4414h1.1310v0.5655h-1.1310zM0.0000 13.0069h0.5655v0.5655h-0.5655zM3.3931 13.0069h0.5655v0.5655h-0.5655zM4.5241 13.0069h0.5655v0.5655h-0.5655zM5.6552 13.0069h1.1310v0.5655h-1.1310zM11.3103 13.0069h0.5655v0.5655h-0.5655zM13.5724 13.0069h0.5655v0.5655h-0.5655zM15.2690 13.0069h1.1310v0.5655h-1.1310zM0.0000 13.5724h0.5655v0.5655h-0.5655zM1.1310 13.5724h1.6966v0.5655h-1.6966zM3.3931 13.5724h0.5655v0.5655h-0.5655zM7.3517 13.5724h1.6966v0.5655h-1.6966zM9.6138 13.5724h0.5655v0.5655h-0.5655zM11.3103 13.5724h3.9586v0.5655h-3.9586zM15.8345 13.5724h0.5655v0.5655h-0.5655zM0.0000 14.1379h0.5655v0.5655h-0.5655zM1.1310 14.1379h1.6966v0.5655h-1.6966zM3.3931 14.1379h0.5655v0.5655h-0.5655zM4.5241 14.1379h1.1310v0.5655h-1.1310zM6.2207 14.1379h1.1310v0.5655h-1.1310zM7.9172 14.1379h0.5655v0.5655h-0.5655zM9.6138 14.1379h1.6966v0.5655h-1.6966zM13.5724 14.1379h2.2621v0.5655h-2.2621zM0.0000 14.7034h0.5655v0.5655h-0.5655zM1.1310 14.7034h1.6966v0.5655h-1.6966zM3.3931 14.7034h0.5655v0.5655h-0.5655zM4.5241 14.7034h1.6966v0.5655h-1.6966zM6.7862 14.7034h1.6966v0.5655h-1.6966zM9.0483 14.7034h1.1310v0.5655h-1.1310zM11.3103 14.7034h0.5655v0.5655h-0.5655zM13.0069 14.7034h0.5655v0.5655h-0.5655zM14.1379 14.7034h0.5655v0.5655h-0.5655zM15.8345 14.7034h0.5655v0.5655h-0.5655zM0.0000 15.2690h0.5655v0.5655h-0.5655zM3.3931 15.2690h0.5655v0.5655h-0.5655zM4.5241 15.2690h1.1310v0.5655h-1.1310zM6.2207 15.2690h0.5655v0.5655h-0.5655zM7.9172 15.2690h0.5655v0.5655h-0.5655zM10.1793 15.2690h0.5655v0.5655h-0.5655zM11.3103 15.2690h0.5655v0.5655h-0.5655zM13.5724 15.2690h1.1310v0.5655h-1.1310zM15.2690 15.2690h0.5655v0.5655h-0.5655zM0.0000 15.8345h3.9586v0.5655h-3.9586zM5.0897 15.8345h3.3931v0.5655h-3.3931zM9.0483 15.8345h0.5655v0.5655h-0.5655zM10.1793 15.8345h0.5655v0.5655h-0.5655zM11.3103 15.8345h2.2621v0.5655h-2.2621zM15.2690 15.8345h0.5655v0.5655h-0.5655z"/>
+    <text x="69.538" y="28.524" text-anchor="middle" font-family="'Jost', 'Futura', 'Century Gothic', Arial, sans-serif"
+      font-weight="400" font-size="1.45" letter-spacing="0.2" fill="#C6A46A">DÉCOUVRIR NOS SERVICES</text>
+  </g>
+  <path d="M6.25 30.7h73.75" stroke="#9E8558" stroke-width="0.09" stroke-opacity="0.7"/>
+  <g class="contacts"><path fill="none" stroke="#C6A46A" stroke-width="0.17" stroke-linecap="round" stroke-linejoin="round" d="M6.55 33.28c0.25-0.2 0.55-0.2 0.7 0.05l0.35 0.6c0.12 0.22 0.05 0.45-0.15 0.6l-0.2 0.15c0.25 0.6 0.65 1 1.25 1.25l0.15-0.2c0.15-0.2 0.38-0.27 0.6-0.15l0.6 0.35c0.25 0.15 0.25 0.45 0.05 0.7l-0.3 0.3c-0.3 0.3-0.8 0.35-1.25 0.1c-1-0.55-1.75-1.3-2.3-2.3c-0.25-0.45-0.2-0.95 0.1-1.25z"/><text x="10.4" y="35.20" font-family="'Jost', 'Futura', 'Century Gothic', Arial, sans-serif" font-weight="400" font-size="2.15" letter-spacing="0.08" fill="#ECE6DA">+216 29 316 305</text><rect fill="none" stroke="#C6A46A" stroke-width="0.17" stroke-linecap="round" stroke-linejoin="round" x="6.3" y="37.68" width="2.6" height="1.8" rx="0.2"/><path fill="none" stroke="#C6A46A" stroke-width="0.17" stroke-linecap="round" stroke-linejoin="round" d="M6.3999999999999995 37.83l1.2 0.95l1.2-0.95"/><text x="10.4" y="39.30" font-family="'Jost', 'Futura', 'Century Gothic', Arial, sans-serif" font-weight="400" font-size="2.15" letter-spacing="0.08" fill="#ECE6DA">meher.kamoun69@gmail.com</text><circle fill="none" stroke="#C6A46A" stroke-width="0.17" stroke-linecap="round" stroke-linejoin="round" cx="7.6" cy="42.68" r="1.2"/><ellipse fill="none" stroke="#C6A46A" stroke-width="0.17" stroke-linecap="round" stroke-linejoin="round" cx="7.6" cy="42.68" rx="0.5" ry="1.2"/><path fill="none" stroke="#C6A46A" stroke-width="0.17" stroke-linecap="round" stroke-linejoin="round" d="M6.3999999999999995 42.68h2.4"/><text x="10.4" y="43.40" font-family="'Jost', 'Futura', 'Century Gothic', Arial, sans-serif" font-weight="400" font-size="2.15" letter-spacing="0.08" fill="#ECE6DA">kam-art-clothing.com/fr</text><path fill="none" stroke="#C6A46A" stroke-width="0.17" stroke-linecap="round" stroke-linejoin="round" d="M7.6 48.13c-0.75-0.8-1.15-1.45-1.15-2.05a1.15 1.15 0 0 1 2.3 0c0 0.6-0.4 1.25-1.15 2.05z"/><circle fill="none" stroke="#C6A46A" stroke-width="0.17" stroke-linecap="round" stroke-linejoin="round" cx="7.6" cy="46.08" r="0.4"/><text x="10.4" y="47.50" font-family="'Jost', 'Futura', 'Century Gothic', Arial, sans-serif" font-weight="400" font-size="2.15" letter-spacing="0.08" fill="#ECE6DA">Rue de la Parfumerie, Z.I. Ksar Saïd, Manouba, Tunisie</text><text x="10.4" y="50.15" font-family="'Jost', 'Futura', 'Century Gothic', Arial, sans-serif" font-weight="400" font-size="1.8" letter-spacing="0.08" fill="#A39A8E">Au-dessus de Carrefour Market · 5ᵉ étage · Bureau N°513</text></g>
+  <g class="guides" fill="none" stroke-width="0.12">
+    <rect x="0" y="0" width="85" height="55" stroke="#ff4d6d"/>
+    <rect x="4" y="4" width="77" height="47" stroke="#3ec6ff" stroke-dasharray="0.8 0.6"/>
+  </g>
+</svg></div>
+  </div>
+
+  <div class="controls">
+    <label for="guides-toggle"><input type="checkbox" id="guides-toggle"> Afficher les repères d’impression</label>
+    <button type="button" id="copy-svg">Copier le SVG d’impression</button>
+    <span class="status" id="status" role="status"></span>
+  </div>
+  <p class="legend" id="legend" hidden><span class="sw" style="border-color:#ff4d6d"></span><b>Trait de coupe</b> 85 × 55 mm ·
+    <span class="sw" style="border-color:#3ec6ff"></span><b>Zone de sécurité</b> 4 mm · au-delà du trait : fond perdu de 3 mm</p>
+
+  <section class="notes" aria-label="Notes d’impression">
+    <div><h2>Format</h2><p>85 × 55 mm, fond perdu de 3 mm (fichier 91 × 61 mm). Tout le texte reste à 4 mm du bord.</p></div>
+    <div><h2>QR code</h2><p>Vectoriel, correction d’erreur Q, marge blanche de 4 modules. Ouvre https://kam-art-clothing.com/fr.</p></div>
+    <div><h2>Typographie</h2><p>Bodoni Moda pour le nom, Jost pour les coordonnées (Google Fonts). Faire vectoriser les textes par l’imprimeur.</p></div>
+    <div><h2>Finition conseillée</h2><p>Papier mat 350 g ou plus, dorure à chaud sur le nom et les icônes. Le grain du fond peut être retiré pour une impression unie.</p></div>
+  </section>
+</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  const legend = document.getElementById('legend');
+  document.getElementById('guides-toggle').addEventListener('change', (e) => {
+    stage.classList.toggle('show-guides', e.target.checked);
+    legend.hidden = !e.target.checked;
+  });
+  const status = document.getElementById('status');
+  document.getElementById('copy-svg').addEventListener('click', () => {
+    const svg = stage.querySelector('svg').cloneNode(true);
+    svg.querySelector('.guides')?.remove();
+    const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+    style.textContent = '@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Jost:wght@300;400;500&display=swap");';
+    svg.insertBefore(style, svg.firstChild.nextSibling);
+    const text = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg);
+    const done = () => { status.textContent = 'SVG copié : collez-le dans un fichier .svg pour l’imprimeur.'; };
+    const fallback = () => {
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand('copy'); done(); } catch (_) { status.textContent = 'Copie impossible ici.'; }
+      ta.remove();
+    };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  });
+</script>

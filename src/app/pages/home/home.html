@@ -1,0 +1,361 @@
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero__bg">
+    <app-photo [src]="c.home.heroImage" [alt]="t().alt.operatorSewing" [priority]="true" [width]="1920" />
+  </div>
+  <div class="hero__shade"></div>
+
+  <div class="container hero__inner">
+    <p class="eyebrow hero__eyebrow">{{ t().brand.positioning }}</p>
+    <h1 class="display hero__title">
+      {{ t().home.heroTitle[0] }}<span class="accent-text">{{ t().home.heroTitle[1] }}</span>{{ t().home.heroTitle[2] }}
+    </h1>
+    <p class="lead hero__text">{{ t().home.heroText }}</p>
+
+    @let hf = t().founder;
+    <div class="hero__cred">
+      <p class="hero__years">
+        <span class="hero__num">{{ hf.years }}</span>
+        <span class="hero__years-label">{{ hf.yearsLabel }}</span>
+      </p>
+      <div class="hero__cred-body">
+        <p class="hero__role">{{ hf.heroRole }}</p>
+        <ul class="hero__brands">
+          @for (b of hf.brandsList; track b) { <li dir="ltr">{{ b }}</li> }
+        </ul>
+        <p class="hero__skills">
+          <span class="mono">{{ hf.expertiseLabel }}</span>
+          {{ hf.skills.join(' · ') }}
+        </p>
+        <a class="link-arrow hero__more" [routerLink]="i18n.link('/')" fragment="founder">
+          {{ hf.heroMore }} <app-icon name="arrow-right" [size]="16" />
+        </a>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      @if (wa.enabled) {
+        <a class="btn btn--wa hero__wa" [href]="wa.link()" target="_blank" rel="noopener">
+          <app-icon name="whatsapp" /> {{ t().common.discussProject }}
+        </a>
+      } @else {
+        <a class="btn btn--accent" [routerLink]="i18n.link('/contact')">{{ t().common.discussProject }}</a>
+      }
+      <a class="btn btn--ghost-light" [routerLink]="i18n.link('/')" fragment="services">
+        {{ t().home.discover }} <app-icon name="arrow-right" [size]="18" />
+      </a>
+    </div>
+  </div>
+
+  <div class="hero__aside container" aria-hidden="true">
+    <span class="mono">{{ t().home.asideA }}</span>
+    <span class="mono">{{ t().home.asideB }}</span>
+  </div>
+</section>
+
+<!-- Ticker of services -->
+<div class="ticker" [attr.aria-label]="t().home.tickerLabel">
+  <div class="ticker__track">
+    @for (n of [1, 2]; track n) {
+      <ul class="ticker__list" [attr.aria-hidden]="n === 2 ? 'true' : null">
+        @for (item of t().home.ticker; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    }
+  </div>
+</div>
+
+<!-- ================= 1. INTRODUCTION ================= -->
+<section class="section intro">
+  <div class="container intro__grid">
+    <div class="intro__media" appReveal>
+      <div class="media intro__img-main">
+        <app-photo [src]="c.home.introImage" [alt]="t().alt.patternStudio" [ratio]="1.2" [width]="900"
+          sizes="(min-width: 960px) 40vw, 90vw" />
+      </div>
+      <div class="media intro__img-sub">
+        <app-photo [src]="c.home.introImageSecondary" [alt]="t().alt.fabricRolls" [ratio]="1" [width]="600"
+          sizes="(min-width: 960px) 20vw, 45vw" />
+      </div>
+      <span class="intro__tag mono">{{ t().home.introTag }}</span>
+    </div>
+
+    <div class="intro__copy" appReveal [revealDelay]="120">
+      <span class="eyebrow">KAM ART CLOTHING</span>
+      <h2 class="h2">{{ t().home.introTitle }}</h2>
+      @for (p of t().home.introText; track $index) {
+        <p class="text">{{ p }}</p>
+      }
+      <ul class="intro__who">
+        @for (w of t().home.who; track w) {
+          <li><app-icon name="check" [size]="18" /> {{ w }}</li>
+        }
+      </ul>
+      <a class="link-arrow" [routerLink]="i18n.link('/process')">{{ t().home.seeHow }} <app-icon name="arrow-right" [size]="16" /></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. SERVICES OVERVIEW ================= -->
+<section class="section section--grey" id="services">
+  <div class="container">
+    <div class="section-head section-head--split" appReveal>
+      <div>
+        <span class="eyebrow">{{ t().home.servicesEyebrow }}</span>
+        <h2 class="h2" style="margin-top: 20px">{{ t().home.servicesTitle }}</h2>
+      </div>
+      <p class="lead">{{ t().home.servicesLead }}</p>
+    </div>
+
+    <div class="svc-main">
+      <a class="svc-card" [routerLink]="i18n.link('/subcontracting')" appReveal>
+        <div class="media svc-card__media">
+          <app-photo src="productionLine" [alt]="t().alt.productionLine" [ratio]="0.72" [width]="1000"
+            sizes="(min-width: 960px) 50vw, 100vw" />
+        </div>
+        <div class="svc-card__body">
+          <span class="mono svc-card__num">A</span>
+          <h3 class="h3">{{ t().home.cardSubTitle }}</h3>
+          <p>{{ t().home.cardSubText }}</p>
+          <span class="svc-card__go"><app-icon name="arrow-up-right" [size]="22" /></span>
+        </div>
+      </a>
+      <a class="svc-card" [routerLink]="i18n.link('/expertise')" fragment="placement" appReveal [revealDelay]="100">
+        <div class="media svc-card__media">
+          <app-photo src="patternDrawing" [alt]="t().alt.patternDrawing" [ratio]="0.72" [width]="1000"
+            sizes="(min-width: 960px) 50vw, 100vw" />
+        </div>
+        <div class="svc-card__body">
+          <span class="mono svc-card__num">B</span>
+          <h3 class="h3">{{ t().home.cardStudioTitle }}</h3>
+          <p>{{ t().home.cardStudioText }}</p>
+          <span class="svc-card__go"><app-icon name="arrow-up-right" [size]="22" /></span>
+        </div>
+      </a>
+    </div>
+
+    <ol class="svc-list" appReveal>
+      @for (s of c.expertise; track s.id; let i = $index) {
+        <li>
+          <a [routerLink]="i18n.link('/expertise')" [fragment]="s.id" class="svc-row">
+            <span class="mono svc-row__num">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            <span class="svc-row__fr">{{ s.term }}</span>
+            <span class="svc-row__en">{{ t().expertise.items[s.id].label }}</span>
+            <span class="svc-row__sum">{{ t().expertise.items[s.id].summary }}</span>
+            <app-icon name="arrow-right" [size]="18" class="svc-row__arrow" />
+          </a>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 3. SUBCONTRACTING & SOURCING ================= -->
+<section class="section mfg">
+  <div class="container mfg__grid">
+    <div class="media mfg__img" appReveal>
+      <app-photo src="operatorFactory" [alt]="t().alt.operatorFactory" [ratio]="1.15" [width]="1000"
+        sizes="(min-width: 960px) 50vw, 100vw" />
+    </div>
+    <div class="mfg__copy" appReveal [revealDelay]="120">
+      <span class="eyebrow">{{ t().home.subEyebrow }}</span>
+      <h2 class="h2">{{ t().home.subTitle }}</h2>
+      <p class="text">{{ t().sub.intro }}</p>
+      <div class="mfg__cols">
+        @for (col of t().sub.partnership; track col.who) {
+          <div class="mfg__col">
+            <h3 class="mono mfg__who">{{ col.who }}</h3>
+            <ul class="check-list">
+              @for (item of col.items; track item) {
+                <li><app-icon name="check" [size]="18" /> {{ item }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+      <a class="link-arrow" [routerLink]="i18n.link('/subcontracting')">
+        {{ t().home.subMore }} <app-icon name="arrow-right" [size]="16" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. DESIGN OFFICE ================= -->
+<section class="section section--grey">
+  <div class="container">
+    <div class="section-head section-head--split" appReveal>
+      <div>
+        <span class="eyebrow">{{ t().home.techEyebrow }}</span>
+        <h2 class="h2" style="margin-top: 20px">{{ t().home.techTitle }}</h2>
+      </div>
+      <p class="lead">{{ t().home.techLead }}</p>
+    </div>
+
+    <div class="tech">
+      @for (s of technical; track s.id; let i = $index) {
+        <a class="tech__card" [routerLink]="i18n.link('/expertise')" [fragment]="s.id" appReveal [revealDelay]="i * 100">
+          <div class="media tech__media">
+            <app-photo [src]="s.image" [alt]="t().alt[s.image]" [ratio]="1.3" [width]="700"
+              sizes="(min-width: 960px) 33vw, 100vw" />
+          </div>
+          <div class="tech__body">
+            <span class="mono tech__num">0{{ i + 1 }}</span>
+            <h3 class="h3">{{ s.term }}</h3>
+            <p class="mono tech__en">{{ t().expertise.items[s.id].label }}</p>
+            <p class="tech__text">{{ t().expertise.items[s.id].summary }}</p>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. PRODUCTION MANAGEMENT ================= -->
+<section class="section mgmt">
+  <div class="container mgmt__grid">
+    <div class="mgmt__copy" appReveal>
+      <span class="eyebrow">{{ t().home.mgmtEyebrow }}</span>
+      <h2 class="h2">{{ t().home.mgmtTitle }}</h2>
+      <p class="text">{{ t().home.mgmtText }}</p>
+      <div class="media mgmt__img">
+        <app-photo src="qualityInspection" [alt]="t().alt.qualityInspection" [ratio]="0.7" [width]="900"
+          sizes="(min-width: 960px) 40vw, 100vw" />
+      </div>
+    </div>
+    <ul class="mgmt__list">
+      @for (s of management; track s.id; let i = $index) {
+        <li appReveal [revealDelay]="i * 80">
+          <a [routerLink]="i18n.link('/expertise')" [fragment]="s.id" class="mgmt__item">
+            <span class="mgmt__icon"><app-icon [name]="s.icon" [size]="24" /></span>
+            <span>
+              <span class="mgmt__fr">{{ s.term }}</span>
+              <span class="mono mgmt__en">{{ t().expertise.items[s.id].label }}</span>
+              <span class="mgmt__sum">{{ t().expertise.items[s.id].summary }}</span>
+            </span>
+            <app-icon name="arrow-up-right" [size]="20" class="mgmt__arrow" />
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 7. HOW COLLABORATION WORKS ================= -->
+<section class="section section--dark steps">
+  <div class="container">
+    <div class="section-head section-head--split" appReveal>
+      <div>
+        <span class="eyebrow">{{ t().home.stepsEyebrow }}</span>
+        <h2 class="h2" style="margin-top: 20px">{{ t().home.stepsTitle }}</h2>
+      </div>
+      <p class="lead">{{ t().home.stepsLead }}</p>
+    </div>
+    <ol class="steps__list">
+      @for (s of t().process.steps; track $index; let i = $index) {
+        <li class="steps__item" appReveal [revealDelay]="i * 80">
+          <span class="steps__num">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <h3 class="steps__title">{{ s.title }}</h3>
+          <p class="steps__text">{{ s.text }}</p>
+        </li>
+      }
+    </ol>
+    <a class="link-arrow steps__more" [routerLink]="i18n.link('/process')">{{ t().home.stepsMore }} <app-icon name="arrow-right" [size]="16" /></a>
+  </div>
+</section>
+
+<!-- ================= 8. WHY US ================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split" appReveal>
+      <div>
+        <span class="eyebrow">{{ t().home.whyEyebrow }}</span>
+        <h2 class="h2" style="margin-top: 20px">{{ t().home.whyTitle }}</h2>
+      </div>
+      <p class="lead">{{ t().brand.slogan }} {{ t().home.whyLead }}</p>
+    </div>
+    <div class="feature-grid feature-grid--3">
+      @for (f of t().whyUs; track $index; let i = $index) {
+        <div class="feature" appReveal [revealDelay]="(i % 3) * 80">
+          <span class="feature__icon"><app-icon [name]="f.icon" [size]="22" /></span>
+          <h3 class="feature__title">{{ f.title }}</h3>
+          <p class="feature__text">{{ f.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8b. CLIENT WORKSPACE ================= -->
+@let tw = t().workspace;
+<section class="section workspace" id="workspace">
+  <div class="container workspace__grid">
+    <div class="workspace__head" appReveal>
+      <span class="eyebrow">{{ tw.eyebrow }}</span>
+      <h2 class="h2">{{ tw.title }}</h2>
+    </div>
+    <div class="workspace__copy" appReveal [revealDelay]="120">
+      <p class="text">{{ tw.text }}</p>
+      <ul class="check-list workspace__points">
+        @for (p of tw.points; track p) {
+          <li><app-icon name="check" [size]="18" /> {{ p }}</li>
+        }
+      </ul>
+      <p class="text">{{ tw.text2 }}</p>
+      @if (wa.enabled) {
+        <a class="link-arrow" [href]="wa.link(wa.topicMessage(tw.title))" target="_blank" rel="noopener">
+          {{ tw.ask }} <app-icon name="arrow-right" [size]="16" />
+        </a>
+      } @else {
+        <a class="link-arrow" [routerLink]="i18n.link('/contact')">
+          {{ tw.ask }} <app-icon name="arrow-right" [size]="16" />
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9. FOUNDER ================= -->
+@let tf = t().founder;
+<section class="section section--grey founder" id="founder">
+  <div class="container founder__grid">
+    <div class="founder__aside" appReveal>
+      @if (c.founder.photo) {
+        <div class="media founder__photo">
+          <img [src]="c.founder.photo" [alt]="c.founder.name || tf.signature" loading="lazy" />
+        </div>
+      }
+      <p class="founder__years">
+        <span class="founder__num">{{ tf.years }}</span>
+        <span class="founder__years-label">{{ tf.yearsLabel }}</span>
+      </p>
+    </div>
+
+    <div class="founder__body" appReveal [revealDelay]="120">
+      <span class="eyebrow">{{ tf.eyebrow }}</span>
+      <h2 class="h2">{{ tf.title }}</h2>
+      <p class="founder__role">{{ tf.role }}</p>
+      <ul class="founder__brands">
+        @for (b of tf.brandsList; track b) { <li dir="ltr">{{ b }}</li> }
+      </ul>
+
+      <div class="founder__skills">
+        <span class="mono">{{ tf.expertiseLabel }}</span>
+        <ul>
+          @for (s of tf.skills; track s) { <li>{{ s }}</li> }
+        </ul>
+      </div>
+
+      <blockquote class="founder__quote">
+        <p>{{ tf.closing }}</p>
+        <footer>
+          @if (c.founder.name) { <strong>{{ c.founder.name }}</strong> }
+          <span class="mono">{{ tf.signature }}</span>
+        </footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10. CTA ================= -->
+<app-cta-band />
